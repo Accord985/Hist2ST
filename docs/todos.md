@@ -8,3 +8,9 @@
 
 the split: the code to generate it stored in the src/, results stored in splits/. later experiments use it
 refactor the experiment notebooks: keep the idea, but follow our styles.
+plan the organization of experiments
+what have james seen? prob just data organization and visualization. What have june done? what are his results?
+
+if we organize by patients, how much data do we have? are the genes the same? how different do they differ? Variance is very small? Xenium all 0/1? what are previous studies doing? 
+
+week4lecture: run the data exploration analysis
