@@ -3,6 +3,39 @@
 Technique 1 samples **patches within every selected slide**.
 Techniques 2 and 3 await definition.
 
+For end-to-end training in Google Colab, open
+[finetune_pathfm_mlp_colab(JAMES).ipynb](finetune_pathfm_mlp_colab%28JAMES%29.ipynb).
+It is standalone: upload `outputs/JamesExperiment/training_upload.zip` to
+`MyDrive/Hist2ST/`. Follow the bootstrap cell in the bundle's `START_HERE.txt`
+to extract the notebook and small helpers, open that notebook in Colab, select
+a GPU runtime, and run all cells. The notebook extracts the five required data
+files directly from the ZIP to local SSD. Alternatively, upload the unpacked
+`training_upload` folder to the same Drive parent. No local
+helper files or repository clone are required. Configure UNFREEZE_LAST_N,
+BACKBONE_LR and MLP_LR in section 2. Three unfrozen layers means transformer
+blocks 38–40; the MLP connects to the final 4608-dimensional RGB CLS feature
+vector. All earlier blocks and embeddings stay frozen, with final normalization
+weights frozen unless explicitly enabled.
+
+The upload folder contains `compact_patches_7_seed_42/` (images.pt, targets.pt,
+genes.json, patch_manifest.csv, experiment.json), the training notebook,
+pathfm_finetune.py, minimal requirements.txt, START_HERE.txt and a checksum
+manifest. Build it using `python -m JamesExperiment.package_training_upload`
+after regenerating the notebook with `python -m JamesExperiment.make_finetune_notebook`.
+Local data members use hardlinks to avoid duplicating the large tensors;
+the ZIP contains their full bytes and is independently portable.
+
+The notebook uses disk-backed batches, mixed precision, gradient accumulation,
+checkpointing of trainable blocks, separate optimizer learning rates and
+optimizer-boundary resume checkpoints. The default is a slide-disjoint
+train/validation/test split; patient-disjoint splitting requires a complete
+patient map. Raw targets use log1p and training-only standardization; already
+log-normalized targets are not logged again. Checkpoints save the unfrozen
+weights and MLP, with the base model revision pinned for reconstruction.
+The full pretrained model was not trained locally: validation used CPU tests,
+the official architecture at reduced size, and an executed smoke copy of the
+complete notebook. Actual full-cohort training requires a Colab GPU session.
+
 The separate [gene_expression_heatmap(JAMES).ipynb](gene_expression_heatmap%28JAMES%29.ipynb)
 uses the saved target tensor and HEST metadata to generate an interactive
 patch-level heatmap, a patient-mean overview, 24 detailed PNG pages, and exact

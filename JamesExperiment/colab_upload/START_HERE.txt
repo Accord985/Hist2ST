@@ -1,0 +1,25 @@
+Upload training_upload.zip to Google Drive: MyDrive/Hist2ST/
+
+In a blank Google Colab notebook, run this bootstrap cell:
+
+from google.colab import drive
+drive.mount('/content/drive')
+from pathlib import Path
+import zipfile
+base = Path('/content/drive/MyDrive/Hist2ST')
+with zipfile.ZipFile(base / 'training_upload.zip') as archive:
+    for name in ['finetune_pathfm_mlp_colab(JAMES).ipynb',
+                 'pathfm_finetune.py', 'requirements.txt', 'START_HERE.txt']:
+        archive.extract('training_upload/' + name, base)
+
+Open MyDrive/Hist2ST/training_upload/finetune_pathfm_mlp_colab(JAMES).ipynb
+with Google Colaboratory. Select a GPU runtime and Run all.
+The notebook extracts only the required tensors/metadata directly from your ZIP
+to the Colab local SSD. Keep the ZIP at the path above. No separate data upload
+or uncompressed data copy on Drive is necessary.
+
+Configure UNFREEZE_LAST_N, BACKBONE_LR, MLP_LR and other settings in the notebook.
+Training results/checkpoints: MyDrive/Hist2ST/pathfm_mlp_runs/
+The notebook embeds its helpers; pathfm_finetune.py is included for direct reuse.
+Colab already supplies CUDA torch/torchvision; the installer preserves those.
+An unpacked training_upload folder works too, using the same Drive parent path.

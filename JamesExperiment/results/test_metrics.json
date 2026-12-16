@@ -1,0 +1,11 @@
+﻿{
+  "test_patches": 8293,
+  "genes": 32,
+  "mse_standardized": 0.6332356830305087,
+  "mse_transformed": 0.20567023754119873,
+  "mae_transformed": 0.2806708812713623,
+  "mean_gene_pearson_r": 0.5224998667836189,
+  "constant_or_undefined_pearson_genes": 0,
+  "target_transform": "log1p",
+  "source_expression_mode": "raw"
+}

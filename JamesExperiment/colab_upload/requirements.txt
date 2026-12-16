@@ -1,0 +1,7 @@
+# Colab supplies CUDA torch and torchvision; preserve those installations.
+transformers==4.57.1
+accelerate>=0.26
+safetensors
+numpy
+pandas
+matplotlib

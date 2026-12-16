@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "technique": "random_patch_sampling",
+  "sampling_unit": "patch_within_slide",
+  "patch_percentage": 7.0,
+  "seed": 42,
+  "slide_count": 421,
+  "images_shape": [
+    66787,
+    3,
+    224,
+    224
+  ],
+  "targets_shape": [
+    66787,
+    32
+  ],
+  "expression_mode": "raw",
+  "duplicate_genes": "sum source columns by gene name",
+  "gene_alignment": "HGNC symbols where unambiguous; otherwise source IDs",
+  "gene_annotation_sha256": "86cc190fcae1abcd77a13ddba9a34327150477f4e3c6bcadd7f445b26dd31246",
+  "dtype": "float32",
+  "revision": "7e8d5a0b0aace41d8c8ec0f6ecea80e4ad2a61ec"
+}
