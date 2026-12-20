@@ -1,10 +1,30 @@
 {
   "notebook": "MLP_JK_Best_PLS",
-  "model": "E 5x5 average, PLS k=32",
-  "from_notebook": "MLP_JK_11_projection_comparison (PLS, k=32)",
-  "projection": "kernel PLS (Dayal & MacGregor 1997) in numpy, reproducing sklearn PLSRegression (scale=True); one fit per block (center, 5x5 average); outputs unscaled",
-  "n_components_per_block": 32,
-  "pls_fit_rows": "validation: each inner group's fit patients; test: all of the fold's training patients",
+  "model": "E 5x5 average | PLS 32 | 8 HER2 patients, weight 0.1",
+  "setting": "PLS 32",
+  "projection": "PLS 32 per block",
+  "her2_weight": 0.1,
+  "her2_patients": [
+    "Patient A",
+    "Patient B",
+    "Patient C",
+    "Patient D",
+    "Patient E",
+    "Patient F",
+    "Patient G",
+    "Patient H"
+  ],
+  "weights_apply_to": "embedding scaler, kernel PLS (weighted XtX, XtY, means, SDs), per-gene scaling, loss",
+  "shrinkage_target_and_mean_predictor": "main-cohort training mean",
+  "reproduces": "MLP_JK_13, PLS 32, w = 0.1",
+  "head_inputs": 64,
+  "head_weights": 14770,
+  "her2_subtypes_in_main_cohort": [
+    "HER2_luminal",
+    "HER2_non_luminal"
+  ],
+  "n_val_seeds": 3,
+  "subgroup_min_tolerance": 0.005,
   "gene_rule": {
     "name": "V_clean",
     "description": "Standard gene list: top 50 genes by variance of log1p counts, after removing __ambiguous bins and rarely expressed genes. Computed per outer fold on training patients only.",

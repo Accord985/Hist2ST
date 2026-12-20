@@ -1,37 +1,63 @@
 {
-  "updated": "2026-11-21",
+  "updated": "2026-12-04",
   "references": {
     "MLP_JK_Best": {
       "notebook": "MLP_JK_Best",
-      "setup": "E (center + 5x5 average) + PCA 256 per block",
+      "setup": "E (center + 5x5 average) + PCA 256 per block + the 8 HER2-cohort patients at weight 0.1 (weights in scaler, projection, gene scaling and loss)",
       "summary_file": "results/MLP_JK_Best/summary.csv",
-      "summary_model": "E 5x5 average",
+      "summary_model": "E 5x5 average | PCA 256 | 8 HER2 patients, weight 0.1",
+      "her2_weight": 0.1,
       "head_inputs": 512,
       "head_weights": 72114,
-      "val_PCC": 0.2375879332225837,
-      "val_NRMSE": 1.0804165303707125,
-      "test_MSE": 0.94512277841568,
-      "pooled_PCC": 0.2052587796404939,
-      "within_PCC": 0.1731274082529586,
-      "NRMSE": 1.0673205852508545,
-      "level_error": 0.5550406582867109,
-      "pattern_error": 0.3900821578787956
+      "val_PCC": 0.293483130480749,
+      "val_NRMSE": 1.0576073322810302,
+      "test_MSE": 0.9163994008004804,
+      "pooled_PCC": 0.2701658337731826,
+      "within_PCC": 0.1972070277592693,
+      "NRMSE": 1.0484805686517855,
+      "level_error": 0.5299776710929949,
+      "pattern_error": 0.3864217297074854,
+      "val_MSE_by_subgroup": {
+        "HER2-positive": {
+          "mean_of_3_seeds": 0.9262822747517632,
+          "seed_range": 0.0072803593516547,
+          "tolerance": 0.0072803593516547
+        },
+        "other": {
+          "mean_of_3_seeds": 1.096558333735825,
+          "seed_range": 0.0067084675352415,
+          "tolerance": 0.0067084675352415
+        }
+      }
     },
     "MLP_JK_Best_PLS": {
       "notebook": "MLP_JK_Best_PLS",
-      "setup": "E (center + 5x5 average) + kernel PLS 32 per block",
+      "setup": "E (center + 5x5 average) + PLS 32 per block + the 8 HER2-cohort patients at weight 0.1 (weights in scaler, projection, gene scaling and loss)",
       "summary_file": "results/MLP_JK_Best_PLS/summary.csv",
-      "summary_model": "E 5x5 average, PLS k=32",
+      "summary_model": "E 5x5 average | PLS 32 | 8 HER2 patients, weight 0.1",
+      "her2_weight": 0.1,
       "head_inputs": 64,
       "head_weights": 14770,
-      "val_PCC": 0.23851826547913912,
-      "val_NRMSE": 1.0767365992069244,
-      "test_MSE": 0.9369199723005295,
-      "pooled_PCC": 0.252869422177581,
-      "within_PCC": 0.1762045524742843,
-      "NRMSE": 1.0624644756317139,
-      "level_error": 0.5442052087766982,
-      "pattern_error": 0.39271472811243996
+      "val_PCC": 0.28758103615375596,
+      "val_NRMSE": 1.050378571028678,
+      "test_MSE": 0.9068330507369389,
+      "pooled_PCC": 0.28188286688658787,
+      "within_PCC": 0.18829673036455147,
+      "NRMSE": 1.0418747619998312,
+      "level_error": 0.5144320215002436,
+      "pattern_error": 0.39240102923669523,
+      "val_MSE_by_subgroup": {
+        "HER2-positive": {
+          "mean_of_3_seeds": 0.9024126314632288,
+          "seed_range": 0.0009391707954276018,
+          "tolerance": 0.005
+        },
+        "other": {
+          "mean_of_3_seeds": 1.100579634355637,
+          "seed_range": 0.003792613872607431,
+          "tolerance": 0.005
+        }
+      }
     }
   },
   "mean_predictor": {
@@ -40,8 +66,70 @@
     "NRMSE": 1.0979701280593872
   },
   "bar_to_beat": {
-    "val_PCC_above": 0.23851826547913912,
-    "val_NRMSE_at_most": 1.1127891540527344
+    "val_PCC_above": 0.293483130480749,
+    "val_NRMSE_at_most": 1.1127891540527344,
+    "subgroup_rule": {
+      "subgroups": {
+        "HER2-positive": [
+          "HER2_luminal",
+          "HER2_non_luminal"
+        ],
+        "other": "all other main-cohort subtypes (Luminal A/B, TNBC)"
+      },
+      "val_MSE": "squared error over all 50 genes (log1p), over the subgroup's validation spots pooled across the 4 inner groups, averaged over the 4 folds; then averaged over validation seeds 0, 1, 2 at the chosen s",
+      "passes_if": "val_MSE - reference val_MSE <= max(reference seed_range, 0.005) in each subgroup",
+      "min_tolerance": 0.005,
+      "reference": "the reference with the same projection (PCA -> MLP_JK_Best, PLS -> MLP_JK_Best_PLS); any other projection -> MLP_JK_Best. Values: references.<name>.val_MSE_by_subgroup"
+    }
   },
-  "rule": "A new setting beats the references only if its validation PCC is above bar_to_beat.val_PCC_above and its validation NRMSE is at most bar_to_beat.val_NRMSE_at_most (the mean predictor's). Validation = patient-grouped inner validation on training patients. Test scores are reported, never used to choose. Report every new experiment against both references."
+  "rule": "A new setting beats the references only if (1) its validation PCC is above bar_to_beat.val_PCC_above, (2) its validation NRMSE is at most bar_to_beat.val_NRMSE_at_most (the mean predictor's), and (3) it passes bar_to_beat.subgroup_rule in both validation subgroups. Validation = patient-grouped inner validation on training patients (main cohort). Test scores are reported, never used to choose. Report every new experiment against both references, with the HER2-positive / other test breakdown.",
+  "previous": [
+    {
+      "replaced": "2026-12-04",
+      "archived_in": {
+        "MLP_JK_Best": "archive/MLP_JK_Best_E_PCA256_no_HER2/",
+        "MLP_JK_Best_PLS": "archive/MLP_JK_Best_PLS_E_PLS32_no_HER2/"
+      },
+      "updated": "2026-11-21",
+      "references": {
+        "MLP_JK_Best": {
+          "notebook": "MLP_JK_Best",
+          "setup": "E (center + 5x5 average) + PCA 256 per block",
+          "summary_file": "results/MLP_JK_Best/summary.csv",
+          "summary_model": "E 5x5 average",
+          "head_inputs": 512,
+          "head_weights": 72114,
+          "val_PCC": 0.2375879332225837,
+          "val_NRMSE": 1.0804165303707125,
+          "test_MSE": 0.94512277841568,
+          "pooled_PCC": 0.2052587796404939,
+          "within_PCC": 0.1731274082529586,
+          "NRMSE": 1.0673205852508545,
+          "level_error": 0.5550406582867109,
+          "pattern_error": 0.3900821578787956
+        },
+        "MLP_JK_Best_PLS": {
+          "notebook": "MLP_JK_Best_PLS",
+          "setup": "E (center + 5x5 average) + kernel PLS 32 per block",
+          "summary_file": "results/MLP_JK_Best_PLS/summary.csv",
+          "summary_model": "E 5x5 average, PLS k=32",
+          "head_inputs": 64,
+          "head_weights": 14770,
+          "val_PCC": 0.23851826547913912,
+          "val_NRMSE": 1.0767365992069244,
+          "test_MSE": 0.9369199723005295,
+          "pooled_PCC": 0.252869422177581,
+          "within_PCC": 0.1762045524742843,
+          "NRMSE": 1.0624644756317139,
+          "level_error": 0.5442052087766982,
+          "pattern_error": 0.39271472811243996
+        }
+      },
+      "bar_to_beat": {
+        "val_PCC_above": 0.23851826547913912,
+        "val_NRMSE_at_most": 1.1127891540527344
+      },
+      "rule": "A new setting beats the references only if its validation PCC is above bar_to_beat.val_PCC_above and its validation NRMSE is at most bar_to_beat.val_NRMSE_at_most (the mean predictor's). Validation = patient-grouped inner validation on training patients. Test scores are reported, never used to choose. Report every new experiment against both references."
+    }
+  ]
 }

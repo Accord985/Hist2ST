@@ -1,0 +1,13 @@
+model,metric,versus,folds_REAL_beats_all,smallest_margin,mean_margin
+E 5x5 average,MSE_ratio,P1 global shuffle,4,0.029743969440460205,0.0510086864233017
+E 5x5 average,MSE_ratio,P2 within-slide shuffle,4,0.02503347396850586,0.038089245557785034
+E 5x5 average,PCC,P1 global shuffle,4,0.0686195710900725,0.16159925538958933
+E 5x5 average,PCC,P2 within-slide shuffle,4,0.0547788403832358,0.12712187870628652
+E 5x5 average,PCC_within,P1 global shuffle,4,0.10175126486069938,0.15638079895395707
+E 5x5 average,PCC_within,P2 within-slide shuffle,4,0.07570309741440905,0.12776405629363002
+ridge raw,MSE_ratio,P1 global shuffle,2,-0.02479151716347805,0.029235558097732733
+ridge raw,MSE_ratio,P2 within-slide shuffle,3,-0.015989854520562008,0.019785385236089886
+ridge raw,PCC,P1 global shuffle,4,0.08364917478235796,0.16438723942188782
+ridge raw,PCC,P2 within-slide shuffle,4,0.035574743821663216,0.08286318790558733
+ridge raw,PCC_within,P1 global shuffle,4,0.08260787740752432,0.11743545218179413
+ridge raw,PCC_within,P2 within-slide shuffle,4,0.048268321823072766,0.0780793655078653

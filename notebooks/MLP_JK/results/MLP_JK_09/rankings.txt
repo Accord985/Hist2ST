@@ -1,0 +1,8 @@
+test MSE (lower is better), old list:
+  D 0.9584 < E 0.9589 < A 0.9728 < ridge 0.9837 < mean 1.0092
+test MSE (lower is better), V_clean:
+  E 0.9451 < D 0.9568 < A 0.9609 < ridge 0.9674 < mean 0.9987
+validation PCC (higher is better), old list:
+  E 0.2256 > D 0.2076 > A 0.1898
+validation PCC (higher is better), V_clean:
+  E 0.2376 > D 0.2078 > A 0.1915

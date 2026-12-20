@@ -1,0 +1,10 @@
+Mean predictor's level share (how much of the target's variation is slide to slide, no model):
+  RAW, G_raw 60.2% | NORM, G_raw 58.4% | NORM, G_norm 57.5%
+
+Best-validation model, RAW (G_raw):   E 5x5 average, validation PCC 0.2256, level share 59.7%
+Best-validation model, NORM (G_norm): E 5x5 average, validation PCC 0.1877, level share 56.3%
+Level share change per fold: -0.021 -0.025 -0.025 -0.058 (mean -0.032, lower in 4/4 folds, seed spread 0.001)
+(a) Level share lower, and the drop is real: yes
+(b) Validation PCC not lower by more than 0.005: no (-0.0379)
+
+VERDICT: keep RAW for now, because validation PCC drops.

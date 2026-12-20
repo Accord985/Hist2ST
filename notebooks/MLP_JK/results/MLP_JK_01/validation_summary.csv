@@ -1,0 +1,3 @@
+condition,val_PCC,val_NRMSE,val_mean_predictor_NRMSE,passes_NRMSE_rule
+raw,0.15247777705568438,1.1352572,1.1105492,False
+center+mean-3x3,0.14954450945044961,1.1303161,1.1105492,False

@@ -1,0 +1,16 @@
+group,marker,0,1,2,3
+fat,ADIPOQ,not in data,not in data,not in data,not in data
+fat,LPL,filtered (4% of spots),filtered (5% of spots),filtered (6% of spots),filtered (6% of spots)
+fat,PLIN4,filtered (6% of spots),filtered (5% of spots),filtered (5% of spots),filtered (5% of spots)
+immune,CD74,pool rank 95,pool rank 54,pool rank 92,pool rank 65
+immune,PTPRC,filtered (6% of spots),filtered (8% of spots),filtered (6% of spots),filtered (8% of spots)
+stroma,COL1A1,pool rank 37 (in V),pool rank 32 (in V),pool rank 68,pool rank 55
+stroma,COL3A1,pool rank 199,pool rank 235,pool rank 225,pool rank 201
+stroma,LUM,pool rank 406,pool rank 478,not in pool (rank 514),pool rank 428
+stroma,POSTN,pool rank 171,pool rank 266,pool rank 218,pool rank 179
+tumor/epithelial,EPCAM,not in pool (rank 1029),not in pool (rank 936),not in pool (rank 631),not in pool (rank 661)
+tumor/epithelial,ERBB2,pool rank 7 (in V),pool rank 3 (in V),pool rank 3 (in V),pool rank 3 (in V)
+tumor/epithelial,ESR1,pool rank 330,not in pool (rank 640),pool rank 449,pool rank 311
+tumor/epithelial,GATA3,pool rank 118,pool rank 174,pool rank 166,pool rank 96
+tumor/epithelial,KRT19,pool rank 8 (in V),pool rank 8 (in V),pool rank 4 (in V),pool rank 7 (in V)
+tumor/epithelial,KRT8,pool rank 45 (in V),pool rank 39 (in V),pool rank 210,pool rank 67

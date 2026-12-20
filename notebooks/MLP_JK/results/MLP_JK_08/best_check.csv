@@ -1,0 +1,4 @@
+model,gene_set,val_PCC,val_NRMSE,val_mean_predictor_NRMSE,passes_NRMSE_rule,current_best_val_PCC,would_beat_best,note
+"E 5x5 average, 500-gene pool",S top 50 by val within PCC,0.34269430488348007,0.9995511621236801,1.0592993199825287,True,0.2256061135766459,True,"different genes than the current Best; inflated, S was picked on validation"
+"E 5x5 average, 500-gene pool",V top 50 by variance,0.2465931959450245,1.0824726223945618,1.1127890050411224,True,0.2256061135766459,True,different genes than the current Best
+"E 5x5 average, 500-gene pool",R 50 random pool genes,0.2174532152712345,1.036389708518982,1.0595961213111877,True,0.2256061135766459,False,different genes than the current Best

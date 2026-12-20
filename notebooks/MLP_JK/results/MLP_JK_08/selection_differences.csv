@@ -1,0 +1,17 @@
+model,comparison,metric,difference,fold_differences,folds_S_better,seed_spread,real
+"E 5x5 average, 500-gene pool",S - V,within_PCC,0.08005639538168907,+0.0826 +0.1009 +0.0684 +0.0684,4,0.0047881342470645905,True
+"E 5x5 average, 500-gene pool",S - V,pooled_PCC,0.12238792702555656,+0.1177 +0.0842 +0.1410 +0.1467,4,0.012740153819322586,True
+"E 5x5 average, 500-gene pool",S - V,NRMSE,-0.05457127094268799,-0.0529 -0.1212 -0.0555 +0.0113,3,0.0029726028442382812,True
+"E 5x5 average, 500-gene pool",S - V,MSE_ratio,-0.051710814237594604,-0.0640 -0.0379 -0.0506 -0.0544,4,0.005927160382270813,True
+"E 5x5 average, 500-gene pool",S - R,within_PCC,0.10024147480726242,+0.1031 +0.1210 +0.0913 +0.0855,4,0.0036963187158107758,True
+"E 5x5 average, 500-gene pool",S - R,pooled_PCC,0.12860550731420517,+0.1385 +0.1024 +0.1335 +0.1401,4,0.0072069428861141205,True
+"E 5x5 average, 500-gene pool",S - R,NRMSE,-0.01896795630455017,-0.0223 -0.0311 -0.0262 +0.0037,3,0.0010607242584228516,True
+"E 5x5 average, 500-gene pool",S - R,MSE_ratio,-0.05675825476646423,-0.0458 -0.0514 -0.0655 -0.0643,4,0.002759397029876709,True
+"ridge raw, 500-gene pool",S - V,within_PCC,0.08911153640796733,+0.0877 +0.0940 +0.0980 +0.0767,4,0.0,True
+"ridge raw, 500-gene pool",S - V,pooled_PCC,0.11523148900531298,+0.1419 +0.0625 +0.1339 +0.1226,4,0.0,True
+"ridge raw, 500-gene pool",S - V,NRMSE,-0.0835354672566597,-0.0839 -0.1529 -0.0811 -0.0162,4,0.0,True
+"ridge raw, 500-gene pool",S - V,MSE_ratio,-0.09096371220832702,-0.1073 -0.0813 -0.0900 -0.0853,4,0.0,True
+"ridge raw, 500-gene pool",S - R,within_PCC,0.09800562022382744,+0.0956 +0.1076 +0.1152 +0.0737,4,0.0,True
+"ridge raw, 500-gene pool",S - R,pooled_PCC,0.11887170199103583,+0.1362 +0.0905 +0.1434 +0.1055,4,0.0,True
+"ridge raw, 500-gene pool",S - R,NRMSE,-0.03683986060665964,-0.0352 -0.0580 -0.0425 -0.0115,4,0.0,True
+"ridge raw, 500-gene pool",S - R,MSE_ratio,-0.08695370940786096,-0.0575 -0.1087 -0.1047 -0.0770,4,0.0,True

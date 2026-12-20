@@ -1,0 +1,7 @@
+check,value,ok
+"masked vs. usual kernel PLS (fold 0, center, 32 comp.), max |difference|",0.0,True
+"masked vs. usual gene mean, max |difference|",0.0,True
+"masked vs. usual gene SD, max |difference|",0.0,True
+"masked loss vs. MSELoss, one batch, |difference|",0.0,True
+HER2 values only where the section has the gene,1.0,True
+ribosomal V_clean genes fully masked,1.0,True

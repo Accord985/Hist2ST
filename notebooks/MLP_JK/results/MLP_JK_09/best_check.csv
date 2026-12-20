@@ -1,0 +1,4 @@
+gene_list,model,val_PCC,val_NRMSE,val_mean_predictor_NRMSE,passes_NRMSE_rule,best_on_V_clean,current_Best_val_PCC_old_list,note
+V_clean,A center only,0.19145988856630847,1.0922702550888062,1.1127891540527344,True,False,0.2256061135766459,report only; MLP_JK_Best not changed. Current Best's val PCC is on the old list
+V_clean,D 3x3 average,0.20776719582920364,1.088305115699768,1.1127891540527344,True,False,0.2256061135766459,report only; MLP_JK_Best not changed. Current Best's val PCC is on the old list
+V_clean,E 5x5 average,0.23758793322258379,1.0804165303707123,1.1127891540527344,True,True,0.2256061135766459,report only; MLP_JK_Best not changed. Current Best's val PCC is on the old list

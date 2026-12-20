@@ -1,0 +1,16 @@
+check,value,ok
+"masked vs. usual kernel PLS (fold 0, center, 32 comp.), max |difference|",0.0,True
+"masked vs. usual gene mean, max |difference|",0.0,True
+"masked vs. usual gene SD, max |difference|",0.0,True
+"masked loss vs. MSELoss, one batch, |difference|",0.0,True
+HER2 values only where the section has the gene,1.0,True
+ribosomal V_clean genes fully masked,1.0,True
+"all weights 1: weighted scaler vs. StandardScaler, max |difference|",3.2307490016592055e-14,1.0
+"all weights 1: weighted gene mean/SD vs. nanmean/nanstd, max |difference|",0.0,1.0
+"all weights 1: weighted PLS vs. masked kernel PLS (directions), max |difference|",5.845666670735959e-07,1.0
+"HER2 weight 0: weighted scaler vs. REF scaler, max |difference|",2.933764342571976e-14,1.0
+"HER2 weight 0: weighted gene mean/SD vs. REF, max |difference|",0.0,1.0
+"HER2 weight 0: weighted PLS vs. REF kernel PLS (directions), max |difference|",5.193366484149142e-07,1.0
+"w = 0.25: weighted masked loss vs. by hand, |difference|",0.0,1.0
+"weighted PCA vs. sklearn PCA (all weights 1, 256 comp.): mean cosine of principal angles",0.9876648783683777,
+"weighted PCA vs. sklearn PCA (all weights 1, 256 comp.): smallest cosine",0.3086560368537903,

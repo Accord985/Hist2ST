@@ -1,0 +1,3 @@
+setting,her2_weight,val_PCC,val_NRMSE,overall_pick,clears_bar_to_beat
+PCA 256,0.1,0.293483130480749,1.0576073322810302,True,True
+PLS 32,0.1,0.28758103615375596,1.050378571028678,False,True
