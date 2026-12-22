@@ -14,3 +14,7 @@ what have james seen? prob just data organization and visualization. What have j
 if we organize by patients, how much data do we have? are the genes the same? how different do they differ? Variance is very small? Xenium all 0/1? what are previous studies doing? 
 
 week4lecture: run the data exploration analysis
+
+what are the study materials the team need? What is the current inventory.
+
+onbd1: install&directory settings and hf login; then study-specific descriptioin and settings
