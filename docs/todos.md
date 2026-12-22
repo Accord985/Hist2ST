@@ -17,4 +17,6 @@ week4lecture: run the data exploration analysis
 
 what are the study materials the team need? What is the current inventory.
 
-onbd1: install&directory settings and hf login; then study-specific descriptioin and settings
+onbd1: install&directory settings and hf login; then study-specific descriptioin and settings; then download and inspect the data; then pick the section we want. Lastly we download the specific dataset for this experiment.
+
+if we process the raw images with genbio and store the embeddings, will the result be smaller??
